@@ -37,7 +37,7 @@
           <span id="driveStatusDot" class="w-2 h-2 rounded-full bg-slate-300"></span>
           <span id="driveBtnText">Sync Google Drive</span>
         </button>
-        <button onclick="openModal('settingsModal')" class="p-1.5 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-lg text-xs" title="Pengaturan">⚙️</button>
+        <button onclick="openModal('settingsModal')" class="p-1.5 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-lg text-xs" title="Pengaturan Cloud">⚙️</button>
       </div>
     </div>
   </header>
@@ -61,8 +61,8 @@
           <div class="text-[11px] text-slate-400 uppercase tracking-wider">Sesi Selesai</div>
         </div>
         <div class="bg-slate-900/80 border border-slate-800 rounded-xl px-4 py-2.5 text-center">
-          <div class="text-xl font-bold text-amber-400" id="statStreak">1</div>
-          <div class="text-[11px] text-slate-400 uppercase tracking-wider">Minggu Aktif</div>
+          <div class="text-xl font-bold text-amber-400" id="statLevel">Lv. 1</div>
+          <div class="text-[11px] text-slate-400 uppercase tracking-wider">Level Progresi</div>
         </div>
       </div>
     </section>
@@ -80,57 +80,73 @@
       <div id="workoutContent" class="space-y-4"></div>
     </section>
 
-    <!-- TAB 2: AI COACH -->
+    <!-- TAB 2: FREE SMART AI COACH -->
     <section id="view-ai" class="hidden space-y-5">
       <div class="glass rounded-2xl p-6 space-y-4">
-        <div>
-          <h3 class="text-lg font-bold text-emerald-400">AI Personal Trainer — Peramu Latihan Berikutnya</h3>
-          <p class="text-sm text-slate-300 mt-1">AI menganalisis riwayat latihan terakhir, jumlah putaran, tingkat kelelahan, serta alat Anda (2x2kg, 1x5kg, Elliptical) untuk menyusun sesi berikutnya dengan prinsip <em>Progressive Overload</em>.</p>
+        <div class="flex flex-wrap items-start justify-between gap-2">
+          <div>
+            <div class="flex items-center gap-2">
+              <h3 class="text-lg font-bold text-emerald-400">Smart AI Trainer — Peramu Latihan Berikutnya</h3>
+              <span class="px-2 py-0.5 text-[10px] font-bold uppercase rounded-full bg-emerald-500/20 text-emerald-300">Gratis • Offline Ready</span>
+            </div>
+            <p class="text-sm text-slate-300 mt-1">Menganalisis riwayat sesi terakhir Anda, fase <em>Progressive Overload</em> saat ini, kondisi energi, dan alat (2x2kg, 1x5kg, Elliptical) untuk meramu menu latihan berikutnya secara instan.</p>
+          </div>
         </div>
 
         <div class="grid md:grid-cols-3 gap-4 pt-2">
           <div>
             <label class="block text-xs text-slate-400 mb-1">Kondisi Energi Saat Ini</label>
             <select id="aiEnergy" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm">
-              <option value="Tinggi & Segar">Tinggi & Segar (Siap Intens)</option>
-              <option value="Normal">Normal (Stabil)</option>
-              <option value="Agak Lelah / Kurang Tidur">Agak Lelah / Butuh Pemulihan Aktif</option>
+              <option value="high">Tinggi & Segar (Siap Intens)</option>
+              <option value="normal" selected>Normal (Stabil)</option>
+              <option value="tired">Agak Lelah / Kurang Tidur</option>
             </select>
           </div>
           <div>
             <label class="block text-xs text-slate-400 mb-1">Fokus yang Diinginkan</label>
             <select id="aiFocus" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm">
-              <option value="Otomatis berdasarkan riwayat">Otomatis (Seimbangkan Otot & Stamina)</option>
-              <option value="Hipertrofi Upper Body">Pembesaran Otot Tubuh Atas</option>
-              <option value="Hipertrofi Lower Body & Glutes">Pembesaran Otot Kaki & Pinggul</option>
-              <option value="Daya Tahan Kardio & Bakar Lemak">Daya Tahan Elliptical & HIIT</option>
+              <option value="auto">Otomatis (Berdasarkan Riwayat Terakhir)</option>
+              <option value="upper">Pembesaran Otot Tubuh Atas (Upper Body)</option>
+              <option value="lower">Pembesaran Otot Kaki & Pinggul (Lower Body)</option>
+              <option value="cardio">Daya Tahan Elliptical & HIIT Kardio</option>
             </select>
           </div>
           <div>
             <label class="block text-xs text-slate-400 mb-1">Durasi Tersedia</label>
             <select id="aiDuration" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm">
-              <option value="30 menit">30 Menit (Padat)</option>
-              <option value="45 menit" selected>45 Menit (Optimal)</option>
-              <option value="60 menit">60 Menit (Maksimal)</option>
+              <option value="30">30 Menit (Padat)</option>
+              <option value="45" selected>45 Menit (Optimal)</option>
+              <option value="60">60 Menit (Maksimal)</option>
             </select>
           </div>
         </div>
 
         <div>
-          <label class="block text-xs text-slate-400 mb-1">Catatan Tambahan (Opsional)</label>
-          <input type="text" id="aiNotes" placeholder="Contoh: Kemarin squat sudah terasa ringan di 20 repetisi..." class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm" />
+          <label class="block text-xs text-slate-400 mb-1">Catatan Kondisi Tubuh (Opsional)</label>
+          <input type="text" id="aiNotes" placeholder="Contoh: Bahu agak pegal, atau kaki sudah kuat..." class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm" />
         </div>
 
-        <button onclick="generateAINextWorkout()" id="aiGenerateBtn" class="w-full md:w-auto px-6 py-3 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold rounded-xl text-sm transition">
-          🚀 Ramu Latihan Berikutnya dengan AI
+        <button onclick="generateSmartNextWorkout()" class="w-full md:w-auto px-6 py-3 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold rounded-xl text-sm transition">
+          🚀 Ramu Latihan Berikutnya Sekarang
         </button>
 
-        <div id="aiResultContainer" class="hidden mt-4 bg-slate-900/90 border border-emerald-500/30 rounded-2xl p-5 space-y-3">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Rekomendasi Program AI</span>
-            <button onclick="saveAIWorkoutToHistory()" class="px-3 py-1 bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 rounded-lg text-xs font-semibold">+ Tandai Selesai & Simpan</button>
+        <!-- AI STRUCTURED OUTPUT -->
+        <div id="aiResultContainer" class="hidden mt-4 bg-slate-900/95 border border-emerald-500/30 rounded-2xl p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400" id="aiPhaseBadge">Fase Progresi</span>
+              <h4 class="text-base font-bold text-white mt-0.5" id="aiSessionTitle">Judul Sesi Rekomendasi</h4>
+            </div>
+            <button onclick="saveAIWorkoutToHistory()" class="px-3.5 py-2 bg-emerald-500 hover:bg-emerald-400 text-slate-950 rounded-xl text-xs font-bold transition">
+              ✅ Tandai Selesai & Simpan ke Riwayat
+            </button>
           </div>
-          <div id="aiResultBody" class="text-sm text-slate-200 leading-relaxed whitespace-pre-line"></div>
+
+          <!-- AI Reasoning Box -->
+          <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3.5 text-xs text-slate-300 leading-relaxed" id="aiReasoningBox"></div>
+
+          <!-- Generated Exercises Cards -->
+          <div id="aiExerciseList" class="grid md:grid-cols-2 gap-3"></div>
         </div>
       </div>
     </section>
@@ -138,7 +154,10 @@
     <!-- TAB 3: HISTORY -->
     <section id="view-history" class="hidden space-y-4">
       <div class="glass rounded-2xl p-5">
-        <h3 class="font-bold text-base mb-3">Log Riwayat Latihan</h3>
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="font-bold text-base">Log Riwayat Latihan</h3>
+          <span class="text-xs text-slate-400">Digunakan AI untuk menentukan jadwal berikutnya</span>
+        </div>
         <div id="historyList" class="space-y-2.5 text-sm"></div>
       </div>
     </section>
@@ -151,7 +170,7 @@
       <div class="flex items-center gap-3">
         <div class="bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-1.5 text-center min-w-[96px]">
           <div id="timerDisplay" class="text-2xl font-extrabold tracking-tight text-emerald-400 font-mono">00:45</div>
-          <div id="timerLabel" class="text-[10px] uppercase tracking-wider text-slate-400 truncate max-w-[110px]">Siap Istirahat</div>
+          <div id="timerLabel" class="text-[10px] uppercase tracking-wider text-slate-400 truncate max-w-[115px]">Siap Istirahat</div>
         </div>
 
         <div class="bg-slate-900/90 border border-slate-800 rounded-xl px-3 py-1.5 flex items-center gap-2.5">
@@ -234,43 +253,39 @@
     </div>
   </div>
 
-  <!-- MODAL: SETTINGS (GEMINI API KEY & COLLAPSIBLE CLIENT ID OVERRIDE) -->
+  <!-- MODAL: CLOUD SETTINGS (COLLAPSIBLE CLIENT ID OVERRIDE) -->
   <div id="settingsModal" class="fixed inset-0 z-50 hidden bg-black/75 flex items-center justify-center p-4">
     <div class="glass bg-slate-900 max-w-md w-full rounded-2xl p-6 space-y-4 border border-slate-700">
       <div class="flex items-center justify-between">
-        <h3 class="text-lg font-bold">Pengaturan Aplikasi</h3>
+        <h3 class="text-lg font-bold">Pengaturan Sinkronisasi Cloud</h3>
         <button onclick="closeModal('settingsModal')" class="text-slate-400 hover:text-white text-xl">&times;</button>
       </div>
 
-      <div class="space-y-3">
-        <div>
-          <label class="block text-xs text-slate-400 mb-1">Gemini API Key (untuk AI Next Exercise)</label>
-          <input type="password" id="cfgGeminiKey" placeholder="AIzaSy..." class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs" />
-        </div>
+      <p class="text-xs text-slate-300 leading-relaxed">
+        Fitur <strong>Smart AI Trainer</strong> berjalan 100% lokal di perangkat Anda secara gratis tanpa memerlukan API Key eksternal.
+      </p>
 
-        <!-- COLLAPSIBLE ADVANCED CLOUD CONFIG -->
-        <div class="pt-2 border-t border-slate-800">
-          <button type="button" onclick="toggleAdvancedCloud()" class="flex items-center justify-between w-full text-left text-xs font-semibold text-slate-300 hover:text-emerald-400 py-1">
-            <span>🔧 Konfigurasi Google Client ID (Opsional)</span>
-            <span id="advArrow">▼</span>
-          </button>
-          <div id="advancedCloudBox" class="hidden mt-2 space-y-2 bg-slate-950/70 p-3 rounded-xl border border-slate-800">
-            <div class="flex items-center justify-between text-[11px]">
-              <span class="text-slate-400">Status Client ID:</span>
-              <span id="clientIdSourceBadge" class="font-semibold text-emerald-400">Default Bawaan (Git Secret)</span>
-            </div>
-            <input type="text" id="cfgGoogleClientId" placeholder="Kosongkan untuk memakai Client ID bawaan..." class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs" />
-            <div class="flex justify-between items-center">
-              <span class="text-[10px] text-slate-500">Isi hanya jika ingin menimpa default.</span>
-              <button type="button" onclick="resetToDefaultClientId()" class="text-[11px] text-amber-400 hover:underline">Reset ke Default</button>
-            </div>
+      <div class="pt-2 border-t border-slate-800">
+        <button type="button" onclick="toggleAdvancedCloud()" class="flex items-center justify-between w-full text-left text-xs font-semibold text-slate-300 hover:text-emerald-400 py-1">
+          <span>🔧 Ubah Google OAuth Client ID (Opsional)</span>
+          <span id="advArrow">▼</span>
+        </button>
+        <div id="advancedCloudBox" class="hidden mt-2 space-y-2 bg-slate-950/70 p-3 rounded-xl border border-slate-800">
+          <div class="flex items-center justify-between text-[11px]">
+            <span class="text-slate-400">Status Client ID:</span>
+            <span id="clientIdSourceBadge" class="font-semibold text-emerald-400">Default Bawaan (Git Secret)</span>
+          </div>
+          <input type="text" id="cfgGoogleClientId" placeholder="Kosongkan untuk memakai Client ID bawaan..." class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs" />
+          <div class="flex justify-between items-center">
+            <span class="text-[10px] text-slate-500">Isi hanya jika ingin menimpa default.</span>
+            <button type="button" onclick="resetToDefaultClientId()" class="text-[11px] text-amber-400 hover:underline">Reset ke Default</button>
           </div>
         </div>
       </div>
 
       <div class="flex justify-end gap-2 pt-2">
         <button onclick="closeModal('settingsModal')" class="px-4 py-2 bg-slate-800 rounded-xl text-xs">Batal</button>
-        <button onclick="saveSettings()" class="px-4 py-2 bg-emerald-500 text-slate-950 font-bold rounded-xl text-xs">Simpan Pengaturan</button>
+        <button onclick="saveSettings()" class="px-4 py-2 bg-emerald-500 text-slate-950 font-bold rounded-xl text-xs">Simpan</button>
       </div>
     </div>
   </div>
@@ -453,6 +468,7 @@
     const WORKOUT_PLAN = [
       {
         day: "Senin",
+        category: "upper",
         title: "Upper Body Hypertrophy",
         subtitle: "Dada, Punggung, Bahu & Lengan (Fokus Time Under Tension)",
         exercises: [
@@ -515,6 +531,7 @@
       },
       {
         day: "Selasa",
+        category: "cardio",
         title: "Zone 2 Cardio & Core",
         subtitle: "Membangun Mitokondria Energi & Stabilitas Perut",
         exercises: [
@@ -555,6 +572,7 @@
       },
       {
         day: "Rabu",
+        category: "lower",
         title: "Lower Body & Glutes",
         subtitle: "Kekuatan Kaki, Bokong & Peningkatan Metabolisme",
         exercises: [
@@ -606,6 +624,7 @@
       },
       {
         day: "Kamis",
+        category: "recovery",
         title: "Active Recovery & Mobility",
         subtitle: "Pemulihan Sistem Saraf & Fleksibilitas Sendi",
         exercises: [
@@ -635,6 +654,7 @@
       },
       {
         day: "Jumat",
+        category: "cardio",
         title: "Full-Body Metabolic Circuit",
         subtitle: "Sirkuit Anti-Bosan • 40 Detik Kerja / 20 Detik Istirahat (4 Putaran)",
         exercises: [
@@ -686,6 +706,7 @@
       },
       {
         day: "Sabtu",
+        category: "upper",
         title: "Endurance Pyramid + Upper Tone",
         subtitle: "Daya Tahan Kardio Piramida & Definisi Bahu",
         exercises: [
@@ -716,19 +737,199 @@
     ];
 
     // ==========================================
-    // 3. STATE & MULTI-PROFILE MANAGEMENT
+    // 3. FREE LOCAL SMART AI ENGINE (RULE-BASED PROGRESSIVE OVERLOAD)
     // ==========================================
-    const STORAGE_KEY = "fitflow_ai_state_v2";
+    const AI_EXERCISE_POOL = {
+      upper: [
+        { name: "Slow-Eccentric Dumbbell Floor Press", eq: "Dumbbell 2x2 kg", baseReps: 16, rest: 45, svg: "press", yt: "dumbbell floor press slow eccentric", steps: ["Turunkan dumbbell 2 kg selama 4 detik penuh hingga siku menyentuh lantai.", "Tahan 1 detik di bawah tanpa memantulkan siku, lalu dorong kuat ke atas."] },
+        { name: "Single-Arm Bent-Over Row (Pause Top)", eq: "Dumbbell 1x5 kg", baseReps: 14, rest: 45, svg: "row", yt: "single arm dumbbell row pause", steps: ["Tarik dumbbell 5 kg ke arah pinggul dan tahan kontraksi punggung atas selama 2 detik di puncak gerakan.", "Turunkan perlahan 3 detik."] },
+        { name: "Incline/Decline Push-Up + Shoulder Tap", eq: "Berat Badan", baseReps: 12, rest: 45, svg: "press", yt: "push up to shoulder tap form", steps: ["Lakukan 1 push-up penuh, lalu sentuh bahu kiri dan kanan secara bergantian sambil menjaga pinggul tidak bergoyang."] },
+        { name: "1.5-Rep Dumbbell Lateral Raise", eq: "Dumbbell 2x2 kg", baseReps: 14, rest: 40, svg: "raise", yt: "1.5 rep dumbbell lateral raise", steps: ["Angkat dumbbell 2 kg ke samping hingga sejajar bahu, turunkan setengah jalan, angkat lagi ke puncak, baru turunkan penuh (dihitung 1 repetisi)."] },
+        { name: "Single-Arm Hammer Curl + Overhead Tricep Ext", eq: "Dumbbell 1x5 kg", baseReps: 14, rest: 40, svg: "curl", yt: "single arm dumbbell hammer curl", steps: ["Genggam dumbbell 5 kg dengan posisi telapak menghadap ke dalam (netral), tekuk siku perlahan.", "Lanjutkan ekstensi trisep di atas kepala."] }
+      ],
+      lower: [
+        { name: "Paused Goblet Squat (2-Detik Bawah)", eq: "Dumbbell 1x5 kg", baseReps: 16, rest: 50, svg: "squat", yt: "paused dumbbell goblet squat", steps: ["Pegang dumbbell 5 kg di depan dada, turun perlahan 3 detik hingga paha sejajar lantai.", "Tahan diam di posisi bawah selama 2 detik penuh sebelum berdiri."] },
+        { name: "Bulgarian Split Squat (Kaki Belakang di Kursi)", eq: "Dumbbell 2x2 kg", baseReps: 12, rest: 45, svg: "squat", yt: "dumbbell bulgarian split squat form", steps: ["Letakkan punggung kaki belakang di atas kursi/sofa rendah, pegang dumbbell 2 kg di tiap tangan.", "Turunkan pinggul lurus ke bawah untuk beban maksimal pada paha depan dan bokong."] },
+        { name: "Single-Leg Romanian Deadlift (RDL)", eq: "Dumbbell 1x5 kg", baseReps: 12, rest: 45, svg: "hinge", yt: "single leg dumbbell rdl", steps: ["Bertumpu pada satu kaki, dorong pinggul ke belakang sambil menurunkan dumbbell 5 kg menyusuri tulang kering."] },
+        { name: "Single-Leg Elevated Glute Bridge", eq: "Dumbbell 1x5 kg", baseReps: 15, rest: 40, svg: "hinge", yt: "single leg weighted glute bridge", steps: ["Letakkan dumbbell 5 kg di pinggul, angkat satu kaki lurus ke atas, dan dorong pinggul naik menggunakan tumit kaki tumpuan."] }
+      ],
+      cardio: [
+        { name: "Elliptical Reverse-Stride Climb", eq: "Elliptical", baseReps: 10, isMinutes: true, rest: 60, svg: "cardio", yt: "elliptical reverse stride workout", steps: ["Kayuh elliptical ke arah mundur selama 5 menit (level 5) untuk menargetkan paha depan dan betis, lalu 5 menit maju cepat (level 6)."] },
+        { name: "Dumbbell Thrusters (Squat to Press)", eq: "Dumbbell 2x2 kg", baseReps: 16, rest: 35, svg: "press", yt: "dumbbell thrusters form", steps: ["Squat penuh dengan dumbbell 2 kg di bahu, lalu dorong eksplosif ke atas kepala saat berdiri."] },
+        { name: "Two-Handed Dumbbell Swing", eq: "Dumbbell 1x5 kg", baseReps: 20, rest: 35, svg: "hinge", yt: "dumbbell swing exercise", steps: ["Ayunkan dumbbell 5 kg menggunakan hentakan pinggul (bukan tarikan bahu) setinggi dada."] },
+        { name: "Weighted Shadow Boxing + High Knees", eq: "Dumbbell 2x2 kg", baseReps: 40, isSeconds: true, rest: 20, svg: "press", yt: "dumbbell shadow boxing cardio", steps: ["Lontarkan pukulan cepat lurus ke depan selama 40 detik sambil menjaga otot perut tetap kencang."] }
+      ],
+      recovery: [
+        { name: "Elliptical Zone 1 Gentle Flush", eq: "Elliptical", baseReps: 15, isMinutes: true, rest: 30, svg: "cardio", yt: "low intensity elliptical recovery", steps: ["Kayuh dengan resistensi paling ringan (Level 1–2) untuk melancarkan sirkulasi darah dan mempercepat pemulihan otot."] },
+        { name: "World's Greatest Stretch + Thoracic Twist", eq: "Tanpa Alat", baseReps: 8, rest: 30, svg: "core", yt: "worlds greatest stretch mobility", steps: ["Langkahkan satu kaki ke depan dalam posisi lunge rendah, putar badan dan raih tangan ke arah langit-langit secara perlahan."] },
+        { name: "Weighted Dead Bug (Kontrol Napas)", eq: "Dumbbell 2x2 kg", baseReps: 10, rest: 30, svg: "core", yt: "dumbbell dead bug exercise", steps: ["Gerakkan lengan dan kaki berlawanan sangat lambat sambil menghembuskan napas panjang agar punggung bawah menempel rata di matras."] }
+      ]
+    };
+
+    let currentGeneratedAIPlan = null;
+
+    function generateSmartNextWorkout() {
+      const profile = getActiveProfile();
+      const history = profile.history || [];
+      const totalSessions = history.length;
+
+      // 1. Tentukan Level Progressive Overload berdasarkan jumlah sesi selesai
+      const level = Math.min(4, Math.floor(totalSessions / 4) + 1);
+      const levelConfig = {
+        1: { name: "Fase 1: Adaptasi & Kontrol Postur", repBonus: 0, sets: 3, restAdj: 0, tempo: "Tempo 2-1-1 (Fokus teknik bersih)" },
+        2: { name: "Fase 2: Time Under Tension (TUT)", repBonus: 2, sets: 4, restAdj: -5, tempo: "Tempo 3-1-1 (Turun lambat 3 detik)" },
+        3: { name: "Fase 3: Hypertrophy Density", repBonus: 4, sets: 4, restAdj: -10, tempo: "Tempo 3-2-1 (Tahan 2 detik di titik terberat)" },
+        4: { name: "Fase 4: Peak Endurance & Overload", repBonus: 6, sets: 4, restAdj: -15, tempo: "Tempo 4-1-1 (Ketegangan otot maksimal)" }
+      }[level];
+
+      // 2. Analisis riwayat terakhir untuk memilih fokus otot yang paling butuh dilatih
+      const energy = document.getElementById("aiEnergy").value;
+      let chosenFocus = document.getElementById("aiFocus").value;
+      const duration = parseInt(document.getElementById("aiDuration").value, 10);
+      const notes = document.getElementById("aiNotes").value.trim();
+
+      let reasoningParts = [];
+      const lastWorkout = history[0];
+
+      if (energy === "tired") {
+        chosenFocus = "recovery";
+        reasoningParts.push("Karena kondisi energi Anda sedang agak lelah, AI mengalihkan sesi ke **Active Recovery & Mobilitas** agar sistem saraf pulih tanpa memutus kebiasaan latihan.");
+      } else if (chosenFocus === "auto") {
+        if (!lastWorkout) {
+          chosenFocus = "upper";
+          reasoningParts.push("Belum ada riwayat sesi tercatat, sehingga AI memulai siklus dengan **Upper Body Hypertrophy** untuk membangun fondasi kekuatan tubuh atas.");
+        } else {
+          const lastTitle = lastWorkout.title.toLowerCase();
+          if (lastTitle.includes("upper") || lastTitle.includes("senin") || lastTitle.includes("sabtu")) {
+            chosenFocus = "lower";
+            reasoningParts.push(`Sesi terakhir Anda (${lastWorkout.title}) fokus pada tubuh bagian atas. AI menjadwalkan **Lower Body & Glutes** hari ini agar otot bahu/dada mendapat waktu pemulihan 48 jam.`);
+          } else if (lastTitle.includes("lower") || lastTitle.includes("rabu") || lastTitle.includes("kaki")) {
+            chosenFocus = "cardio";
+            reasoningParts.push(`Setelah sesi tubuh bagian bawah (${lastWorkout.title}), AI merekomendasikan **Metabolic Cardio & Core** untuk melancarkan aliran darah kaki sekaligus meningkatkan VO2 max.`);
+          } else {
+            chosenFocus = "upper";
+            reasoningParts.push(`Berdasarkan riwayat terakhir (${lastWorkout.title}), tubuh bagian atas Anda sudah siap menerima stimulus hipertrofi baru hari ini.`);
+          }
+        }
+      } else {
+        reasoningParts.push(`Fokus sesi disesuaikan secara spesifik ke target pilihan Anda dengan kalibrasi beban **2x2 kg, 1x5 kg, dan Elliptical**.`);
+      }
+
+      if (notes) {
+        reasoningParts.push(`Catatan Anda (*"${notes}"*) telah diperhitungkan—jaga rentang gerak tetap nyaman dan hentikan set jika muncul nyeri tajam.`);
+      }
+
+      reasoningParts.push(`Berdasarkan total **${totalSessions} sesi** pada profil **${profile.name}**, Anda berada di **${levelConfig.name}** (${levelConfig.tempo}).`);
+
+      // 3. Susun daftar gerakan sesuai durasi & level
+      const pool = AI_EXERCISE_POOL[chosenFocus] || AI_EXERCISE_POOL.upper;
+      const exerciseLimit = duration === 30 ? 3 : duration === 60 ? pool.length : Math.min(4, pool.length);
+      const adjustedSets = energy === "high" ? levelConfig.sets : Math.max(3, levelConfig.sets - 1);
+
+      const generatedExercises = pool.slice(0, exerciseLimit).map(item => {
+        const finalReps = item.isMinutes
+          ? `${item.baseReps + (duration === 60 ? 5 : 0)} Menit`
+          : item.isSeconds
+          ? `${item.baseReps} Detik Kerja`
+          : `${adjustedSets} Set • ${item.baseReps + levelConfig.repBonus} Repetisi`;
+        const finalRest = Math.max(20, item.rest + levelConfig.restAdj);
+
+        return {
+          name: item.name,
+          equipment: item.eq,
+          sets: finalReps,
+          restSec: finalRest,
+          timerLabel: `Istirahat ${item.name.split(" ")[0]}`,
+          tempo: chosenFocus === "recovery" ? "Ritme napas santai & terkontrol" : levelConfig.tempo,
+          svgType: item.svg,
+          ytQuery: item.yt,
+          steps: item.steps
+        };
+      });
+
+      const titleMap = {
+        upper: "AI Custom: Upper Body Hypertrophy",
+        lower: "AI Custom: Lower Body & Glutes Overload",
+        cardio: "AI Custom: Metabolic Elliptical & HIIT",
+        recovery: "AI Custom: Active Recovery & Mobility"
+      };
+
+      currentGeneratedAIPlan = {
+        title: titleMap[chosenFocus],
+        focus: chosenFocus,
+        levelName: levelConfig.name,
+        exercises: generatedExercises
+      };
+
+      // 4. Render hasil ke UI
+      document.getElementById("aiPhaseBadge").innerText = `${levelConfig.name} • Durasi ${duration} Menit`;
+      document.getElementById("aiSessionTitle").innerText = currentGeneratedAIPlan.title;
+      document.getElementById("aiReasoningBox").innerHTML = `💡 <strong>Analisis AI:</strong> ${reasoningParts.join(" ")}`;
+
+      document.getElementById("aiExerciseList").innerHTML = generatedExercises.map((ex, idx) => `
+        <div class="bg-slate-950/90 border border-slate-800 rounded-xl p-4 flex flex-col justify-between gap-2.5">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2 py-0.5 text-[10px] font-semibold rounded bg-slate-800 text-emerald-300">${ex.equipment}</span>
+              <span class="text-xs font-bold text-amber-300">${ex.sets}</span>
+            </div>
+            <h5 class="font-bold text-sm text-white mt-1.5">${ex.name}</h5>
+            <p class="text-[11px] text-slate-400 mt-0.5">⏱️ ${ex.tempo}</p>
+          </div>
+          <div class="flex items-center justify-between pt-2 border-t border-slate-800/80">
+            <button onclick="openDynamicExerciseGuide(${idx})" class="text-xs font-semibold text-emerald-400 hover:text-emerald-300">
+              🎬 Gambar & Video
+            </button>
+            <button onclick="setTimerPreset(${ex.restSec}, '${ex.timerLabel.replace(/'/g, "\\'")}')" class="px-2.5 py-1 bg-slate-800 hover:bg-slate-700 text-amber-300 rounded-lg text-[11px] font-semibold">
+              ⏱️ Timer (${ex.restSec}s)
+            </button>
+          </div>
+        </div>
+      `).join("");
+
+      document.getElementById("aiResultContainer").classList.remove("hidden");
+    }
+
+    function openDynamicExerciseGuide(idx) {
+      if (!currentGeneratedAIPlan || !currentGeneratedAIPlan.exercises[idx]) return;
+      const ex = currentGeneratedAIPlan.exercises[idx];
+      document.getElementById("guideEquipment").innerText = ex.equipment + " • " + ex.sets;
+      document.getElementById("guideTitle").innerText = ex.name;
+      document.getElementById("guideTempo").innerText = "Tempo & Ritme: " + ex.tempo;
+      document.getElementById("guideSvgContainer").innerHTML = getExerciseSVG(ex.svgType);
+      document.getElementById("guideSteps").innerHTML = ex.steps.map(s => `<li>${s}</li>`).join("");
+      document.getElementById("guideYoutubeLink").href = `https://www.youtube.com/results?search_query=${encodeURIComponent(ex.ytQuery)}`;
+      openModal("guideModal");
+    }
+
+    function saveAIWorkoutToHistory() {
+      if (!currentGeneratedAIPlan) return;
+      const profile = getActiveProfile();
+      const roundsNote = roundCounter > 0 ? ` • ${roundCounter} Putaran` : "";
+      profile.history.unshift({
+        id: Date.now(),
+        date: new Date().toLocaleDateString("id-ID", { weekday: "short", day: "numeric", month: "short", year: "numeric" }),
+        title: currentGeneratedAIPlan.title,
+        rpe: `${currentGeneratedAIPlan.levelName}${roundsNote}`
+      });
+      resetRounds();
+      saveState(true);
+      alert("Sesi rekomendasi AI berhasil dicatat ke riwayat! Program berikutnya akan otomatis menyesuaikan progres Anda.");
+    }
+
+    // ==========================================
+    // 4. STATE & MULTI-PROFILE MANAGEMENT
+    // ==========================================
+    const STORAGE_KEY = "fitflow_ai_state_v3";
     const DEFAULT_STATE = {
       activeProfileId: "prof_1",
-      settings: { customGoogleClientId: "", geminiApiKey: "" },
+      settings: { customGoogleClientId: "" },
       profiles: {
         prof_1: {
           id: "prof_1",
           name: "Galih",
           goal: "Kesehatan, Energi Tinggi, Otot & Daya Tahan",
-          history: [],
-          lastAIRecommendation: ""
+          history: []
         }
       }
     };
@@ -771,7 +972,7 @@
       const goal = document.getElementById("newProfileGoal").value.trim();
       if (!name) return alert("Nama profil wajib diisi.");
       const id = "prof_" + Date.now();
-      appState.profiles[id] = { id, name, goal: goal || "Kebugaran Umum", history: [], lastAIRecommendation: "" };
+      appState.profiles[id] = { id, name, goal: goal || "Kebugaran Umum", history: [] };
       appState.activeProfileId = id;
       document.getElementById("newProfileName").value = "";
       closeModal("profileModal");
@@ -779,7 +980,7 @@
     }
 
     // ==========================================
-    // 4. GOOGLE DRIVE SYNC (REST API v3)
+    // 5. GOOGLE DRIVE SYNC (REST API v3)
     // ==========================================
     function handleDriveAuth() {
       const clientId = getEffectiveGoogleClientId();
@@ -823,7 +1024,6 @@
           );
           const cloudData = await fileRes.json();
           if (cloudData && cloudData.profiles) {
-            // Pertahankan customGoogleClientId lokal perangkat jika ada
             const localCustomClient = appState.settings.customGoogleClientId || "";
             appState = cloudData;
             if (!appState.settings) appState.settings = {};
@@ -869,78 +1069,6 @@
     }
 
     // ==========================================
-    // 5. AI NEXT-EXERCISE GENERATOR (GEMINI API)
-    // ==========================================
-    async function generateAINextWorkout() {
-      const apiKey = (appState.settings.geminiApiKey || "").trim();
-      if (!apiKey) {
-        openModal("settingsModal");
-        alert("Masukkan Gemini API Key terlebih dahulu di menu Pengaturan (⚙️).");
-        return;
-      }
-
-      const btn = document.getElementById("aiGenerateBtn");
-      btn.disabled = true;
-      btn.innerText = "⏳ AI sedang meramu program...";
-
-      const profile = getActiveProfile();
-      const recentHistory = profile.history.slice(0, 5).map(h => `- ${h.date}: ${h.title} (${h.rpe || 'Normal'})`).join("\n") || "Belum ada riwayat latihan tercatat.";
-      const energy = document.getElementById("aiEnergy").value;
-      const focus = document.getElementById("aiFocus").value;
-      const duration = document.getElementById("aiDuration").value;
-      const notes = document.getElementById("aiNotes").value;
-
-      const prompt = `Bertindaklah sebagai Personal Trainer & Ahli Fisiologi Olahraga.
-Buatkan 1 sesi latihan berikutnya yang spesifik, terstruktur, dan anti-bosan untuk klien berikut:
-- Nama: ${profile.name}
-- Target Utama: ${profile.goal}
-- Alat yang tersedia HANYA: 2 buah dumbbell 2 kg (2x2kg), 1 buah dumbbell 5 kg (1x5kg), dan 1 mesin Elliptical.
-- Riwayat 5 latihan terakhir:
-${recentHistory}
-- Kondisi energi saat ini: ${energy}
-- Fokus sesi yang diminta: ${focus}
-- Durasi tersedia: ${duration}
-- Catatan khusus: ${notes || "Tidak ada"}
-
-Aturan wajib:
-1. Terapkan Progressive Overload tanpa menambah berat alat (gunakan variasi tempo lambat 3-1-1, latihan unilateral, superset, atau level resistensi Elliptical).
-2. Format output rapi dalam Bahasa Indonesia dengan bagian: Pemanasan (5 mnt), Latihan Inti (sebutkan alat, set, repetisi, waktu istirahat dalam detik, dan tempo tiap gerakan), serta Pendinginan.
-3. Jelaskan secara singkat (2 kalimat) alasan mengapa menu ini dipilih berdasarkan riwayat latihan sebelumnya.`;
-
-      try {
-        const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
-        });
-        const data = await response.json();
-        const text = data.candidates?.[0]?.content?.parts?.[0]?.text || "Gagal mendapatkan respons AI. Periksa API Key Anda.";
-        profile.lastAIRecommendation = text;
-        document.getElementById("aiResultBody").innerText = text;
-        document.getElementById("aiResultContainer").classList.remove("hidden");
-      } catch (err) {
-        alert("Terjadi kesalahan koneksi ke Gemini API: " + err.message);
-      } finally {
-        btn.disabled = false;
-        btn.innerText = "🚀 Ramu Latihan Berikutnya dengan AI";
-      }
-    }
-
-    function saveAIWorkoutToHistory() {
-      const profile = getActiveProfile();
-      const roundsNote = roundCounter > 0 ? ` • ${roundCounter} Putaran` : "";
-      profile.history.unshift({
-        id: Date.now(),
-        date: new Date().toLocaleDateString("id-ID", { weekday: "short", day: "numeric", month: "short", year: "numeric" }),
-        title: "Sesi Rekomendasi AI (" + document.getElementById("aiFocus").value + ")",
-        rpe: document.getElementById("aiEnergy").value + roundsNote
-      });
-      resetRounds();
-      saveState(true);
-      alert("Sesi AI berhasil dicatat ke riwayat latihan!");
-    }
-
-    // ==========================================
     // 6. UI RENDERING, SETTINGS & VISUAL SVG GUIDES
     // ==========================================
     function renderHeader() {
@@ -950,10 +1078,13 @@ Aturan wajib:
         .join("");
 
       const profile = getActiveProfile();
+      const totalSessions = profile.history.length;
+      const level = Math.min(4, Math.floor(totalSessions / 4) + 1);
+
       document.getElementById("welcomeText").innerText = `Halo, ${profile.name}!`;
       document.getElementById("profileGoalText").innerText = `Target: ${profile.goal}`;
-      document.getElementById("statSessions").innerText = profile.history.length;
-      document.getElementById("statStreak").innerText = Math.max(1, Math.ceil(profile.history.length / 4));
+      document.getElementById("statSessions").innerText = totalSessions;
+      document.getElementById("statLevel").innerText = `Lv. ${level}`;
     }
 
     function renderDaySelector() {
@@ -1066,7 +1197,7 @@ Aturan wajib:
       const profile = getActiveProfile();
       const list = document.getElementById("historyList");
       if (!profile.history.length) {
-        list.innerHTML = `<p class="text-slate-400 text-xs">Belum ada riwayat latihan untuk profil <strong>${profile.name}</strong>. Klik "Tandai Sesi Selesai" pada jadwal untuk mulai mencatat progres.</p>`;
+        list.innerHTML = `<p class="text-slate-400 text-xs">Belum ada riwayat latihan untuk profil <strong>${profile.name}</strong>. Klik "Tandai Sesi Selesai" pada jadwal atau sesi AI untuk mulai mencatat progres.</p>`;
         return;
       }
       list.innerHTML = profile.history.map(h => `
@@ -1121,7 +1252,6 @@ Aturan wajib:
 
     function openModal(id) {
       if (id === "settingsModal") {
-        document.getElementById("cfgGeminiKey").value = appState.settings.geminiApiKey || "";
         document.getElementById("cfgGoogleClientId").value = appState.settings.customGoogleClientId || "";
         updateClientIdStatusBadge();
       }
@@ -1133,7 +1263,6 @@ Aturan wajib:
     }
 
     function saveSettings() {
-      appState.settings.geminiApiKey = document.getElementById("cfgGeminiKey").value.trim();
       appState.settings.customGoogleClientId = document.getElementById("cfgGoogleClientId").value.trim();
       closeModal("settingsModal");
       saveState(true);
